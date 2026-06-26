@@ -1,0 +1,22 @@
+.gradle/
+.idea/
+build/
+local.properties
+*.iml
+
+**/build/
+.DS_Store
+
+# Local verification artifacts
+device-*.png
+verify-*.png
+verify-*.xml
+replace-*.png
+replace-*.xml
+replace_test_after*.mp4
+retest-*.png
+lang-*.png
+window.xml
+multi_cut.mp4
+VerifyMp4.java
+VerifyMp4.class

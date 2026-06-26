@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">Lossless MP4 Cut</string>
+    <string name="pick_video">选择视频文件</string>
+    <string name="no_video_selected">未选择视频</string>
+    <string name="cut_settings_title">裁切设置（填写要删除的区间）</string>
+    <string name="add_cut_range">添加裁切区间</string>
+    <string name="replace_original">替换原视频</string>
+    <string name="start_cut">开始裁切</string>
+    <string name="start">开始</string>
+    <string name="end">结束</string>
+    <string name="minute_unit">分</string>
+    <string name="second_unit">秒</string>
+    <string name="replace_write_authorization_denied">替换失败：没有获得系统写入授权</string>
+    <string name="replace_will_write_original">将写回原文件，成功后不会产生副本。</string>
+    <string name="replace_will_save_copy">将另存到 Movies/LosslessMp4Cut。</string>
+    <string name="select_mp4_first">请先选择 MP4 视频</string>
+    <string name="need_valid_cut_range">请至少填写一个有效裁切区间</string>
+    <string name="cut_ranges_cover_all">裁切区间覆盖了整个视频，没有可保留内容</string>
+    <string name="cutting_losslessly">正在无损裁切...</string>
+    <string name="done_with_uri">完成：%1$s</string>
+    <string name="cut_done">裁切完成</string>
+    <string name="failed_with_message">失败：%1$s</string>
+    <string name="replace_failed_no_pending_file">替换失败：没有待写入文件</string>
+    <string name="need_system_write_access">需要系统授权写回原文件</string>
+    <string name="replace_failed_with_message">替换失败：%1$s</string>
+    <string name="writing_original_video">正在写回原视频...</string>
+    <string name="replace_done">替换完成</string>
+    <string name="cannot_read_selected_video">无法读取所选视频</string>
+    <string name="cannot_write_original_video">无法写入原视频</string>
+    <string name="cannot_create_output_video">无法创建输出视频</string>
+</resources>
