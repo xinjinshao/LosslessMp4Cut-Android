@@ -2,6 +2,7 @@ package com.xinjinshao.losslessmp4cut;
 
 import android.app.Activity;
 import android.app.PendingIntent;
+import android.annotation.SuppressLint;
 import android.content.ContentResolver;
 import android.content.ContentUris;
 import android.content.ContentValues;
@@ -19,10 +20,13 @@ import android.provider.MediaStore;
 import android.provider.OpenableColumns;
 import android.provider.DocumentsContract;
 import android.text.InputType;
+import android.graphics.Color;
+import android.graphics.Typeface;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
 import android.widget.Button;
 import android.widget.CompoundButton;
 import android.widget.EditText;
@@ -50,6 +54,7 @@ import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+@androidx.media3.common.util.UnstableApi
 public class MainActivity extends Activity {
     private static final int REQUEST_PICK_VIDEO = 1001;
     private static final int REQUEST_WRITE_VIDEO = 1002;
@@ -89,6 +94,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        configureWindow();
         player = new ExoPlayer.Builder(this)
                 .setSeekBackIncrementMs(1000)
                 .setSeekForwardIncrementMs(1000)
@@ -119,6 +125,7 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    @SuppressLint("WrongConstant")
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == REQUEST_PICK_VIDEO && resultCode == RESULT_OK && data != null && data.getData() != null) {
@@ -138,32 +145,66 @@ public class MainActivity extends Activity {
 
     private View buildContentView() {
         ScrollView scrollView = new ScrollView(this);
+        scrollView.setFillViewport(true);
+        scrollView.setBackgroundColor(color(R.color.page_background));
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(dp(16), dp(16), dp(16), dp(24));
+        root.setPadding(dp(16), 0, dp(16), dp(32));
         scrollView.addView(root, new ScrollView.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
 
+        TextView appTitle = new TextView(this);
+        appTitle.setText(R.string.app_name);
+        appTitle.setTextColor(color(R.color.text_primary));
+        appTitle.setTextSize(22);
+        appTitle.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        appTitle.setGravity(Gravity.CENTER_VERTICAL);
+        appTitle.setPadding(0, dp(16), 0, dp(14));
+        root.addView(appTitle, matchWrap());
+
+        LinearLayout fileRow = new LinearLayout(this);
+        fileRow.setGravity(Gravity.CENTER_VERTICAL);
+        fileRow.setPadding(0, dp(4), 0, dp(12));
+
+        fileNameText = new TextView(this);
+        fileNameText.setText(R.string.no_video_selected);
+        fileNameText.setTextColor(color(R.color.text_secondary));
+        fileNameText.setTextSize(14);
+        fileNameText.setSingleLine(true);
+        fileNameText.setEllipsize(android.text.TextUtils.TruncateAt.MIDDLE);
+        fileRow.addView(fileNameText, weightWrap(1));
+
         Button pickButton = new Button(this);
         pickButton.setText(R.string.pick_video);
         pickButton.setAllCaps(false);
+        pickButton.setTextColor(color(R.color.primary));
+        pickButton.setTextSize(14);
+        pickButton.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        pickButton.setMinHeight(0);
+        pickButton.setMinWidth(0);
+        pickButton.setPadding(dp(16), 0, dp(16), 0);
+        pickButton.setBackgroundResource(R.drawable.button_outline_background);
         pickButton.setOnClickListener(view -> pickVideo());
-        root.addView(pickButton, matchWrap());
-
-        fileNameText = label(getString(R.string.no_video_selected));
-        root.addView(fileNameText, matchWrap());
+        LinearLayout.LayoutParams pickParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, dp(42));
+        pickParams.setMargins(dp(12), 0, 0, 0);
+        fileRow.addView(pickButton, pickParams);
+        root.addView(fileRow, matchWrap());
 
         playerView = new PlayerView(this);
         playerView.setUseController(true);
         playerView.setShowPreviousButton(false);
         playerView.setShowNextButton(false);
+        playerView.setBackgroundResource(R.drawable.video_background);
+        playerView.setClipToOutline(true);
         LinearLayout.LayoutParams playerParams = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(240));
-        playerParams.topMargin = dp(12);
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(220));
         root.addView(playerView, playerParams);
 
         seekBar = new SeekBar(this);
+        seekBar.setProgressTintList(android.content.res.ColorStateList.valueOf(color(R.color.primary)));
+        seekBar.setThumbTintList(android.content.res.ColorStateList.valueOf(color(R.color.primary)));
         seekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
@@ -183,49 +224,80 @@ public class MainActivity extends Activity {
                 player.seekTo(seekBar.getProgress());
             }
         });
-        root.addView(seekBar, matchWrap());
+        LinearLayout.LayoutParams seekParams = matchWrap();
+        seekParams.setMargins(0, dp(8), 0, 0);
+        root.addView(seekBar, seekParams);
 
         LinearLayout timeRow = new LinearLayout(this);
         timeRow.setGravity(Gravity.CENTER_VERTICAL);
-        currentTimeText = label("00:00");
-        durationText = label("00:00");
+        currentTimeText = timeLabel("00:00", Gravity.START);
+        durationText = timeLabel("00:00", Gravity.END);
         timeRow.addView(currentTimeText, weightWrap(1));
         timeRow.addView(durationText, weightWrap(1));
         root.addView(timeRow, matchWrap());
 
+        LinearLayout sectionHeader = new LinearLayout(this);
+        sectionHeader.setGravity(Gravity.CENTER_VERTICAL);
         TextView cutTitle = title(getString(R.string.cut_settings_title));
-        root.addView(cutTitle, matchWrap());
+        sectionHeader.addView(cutTitle, weightWrap(1));
+
+        Button addButton = new Button(this);
+        addButton.setText(R.string.add_cut_range_compact);
+        addButton.setAllCaps(false);
+        addButton.setTextColor(color(R.color.primary));
+        addButton.setTextSize(14);
+        addButton.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        addButton.setMinHeight(0);
+        addButton.setMinWidth(0);
+        addButton.setPadding(dp(12), 0, dp(12), 0);
+        addButton.setBackgroundResource(R.drawable.button_tonal_background);
+        addButton.setOnClickListener(view -> addCutRow(0, (int) Math.max(0, durationMs / 1000)));
+        sectionHeader.addView(addButton, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, dp(38)));
+        root.addView(sectionHeader, matchWrap());
 
         cutList = new LinearLayout(this);
         cutList.setOrientation(LinearLayout.VERTICAL);
         root.addView(cutList, matchWrap());
 
-        Button addButton = new Button(this);
-        addButton.setText(R.string.add_cut_range);
-        addButton.setAllCaps(false);
-        addButton.setOnClickListener(view -> addCutRow(0, (int) Math.max(0, durationMs / 1000)));
-        root.addView(addButton, matchWrap());
-
         LinearLayout replaceRow = new LinearLayout(this);
         replaceRow.setGravity(Gravity.CENTER_VERTICAL);
+        replaceRow.setPadding(0, dp(18), 0, dp(12));
+        LinearLayout replaceCopy = new LinearLayout(this);
+        replaceCopy.setOrientation(LinearLayout.VERTICAL);
         TextView replaceLabel = label(getString(R.string.replace_original));
+        replaceLabel.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        TextView replaceHint = helperText(getString(R.string.replace_setting_hint));
+        replaceCopy.addView(replaceLabel, matchWrap());
+        replaceCopy.addView(replaceHint, matchWrap());
         replaceSwitch = new Switch(this);
+        replaceSwitch.setShowText(false);
         replaceSwitch.setOnCheckedChangeListener(this::onReplaceChanged);
-        replaceRow.addView(replaceLabel, weightWrap(1));
+        replaceRow.addView(replaceCopy, weightWrap(1));
         replaceRow.addView(replaceSwitch, wrapWrap());
         root.addView(replaceRow, matchWrap());
 
         exportButton = new Button(this);
         exportButton.setText(R.string.start_cut);
         exportButton.setAllCaps(false);
+        exportButton.setTextColor(Color.WHITE);
+        exportButton.setTextSize(16);
+        exportButton.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        exportButton.setBackgroundResource(R.drawable.button_primary_background);
         exportButton.setOnClickListener(view -> exportVideo());
-        root.addView(exportButton, matchWrap());
+        LinearLayout.LayoutParams exportParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(52));
+        exportParams.setMargins(0, dp(6), 0, 0);
+        root.addView(exportButton, exportParams);
 
         busyBar = new ProgressBar(this);
         busyBar.setVisibility(View.GONE);
-        root.addView(busyBar, centeredWrap());
+        LinearLayout.LayoutParams busyParams = centeredWrap();
+        busyParams.setMargins(0, dp(12), 0, 0);
+        root.addView(busyBar, busyParams);
 
-        statusText = label("");
+        statusText = helperText("");
+        statusText.setGravity(Gravity.CENTER_HORIZONTAL);
         root.addView(statusText, matchWrap());
 
         return scrollView;
@@ -281,7 +353,7 @@ public class MainActivity extends Activity {
     private void addCutRow(int startSeconds, int endSeconds) {
         CutRow row = new CutRow(startSeconds, endSeconds);
         cutRows.add(row);
-        cutList.addView(row.container, matchWrap());
+        cutList.addView(row.container);
     }
 
     private void removeCutRow(CutRow row) {
@@ -553,17 +625,49 @@ public class MainActivity extends Activity {
     private TextView label(String text) {
         TextView textView = new TextView(this);
         textView.setText(text);
+        textView.setTextColor(color(R.color.text_primary));
         textView.setTextSize(15);
-        textView.setPadding(0, dp(8), 0, dp(8));
+        return textView;
+    }
+
+    private TextView helperText(String text) {
+        TextView textView = new TextView(this);
+        textView.setText(text);
+        textView.setTextColor(color(R.color.text_secondary));
+        textView.setTextSize(13);
+        textView.setPadding(0, dp(4), 0, dp(4));
+        return textView;
+    }
+
+    private TextView timeLabel(String text, int gravity) {
+        TextView textView = helperText(text);
+        textView.setGravity(gravity);
+        textView.setTypeface(Typeface.MONOSPACE, Typeface.NORMAL);
         return textView;
     }
 
     private TextView title(String text) {
         TextView textView = label(text);
-        textView.setTextSize(17);
+        textView.setTextSize(18);
+        textView.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         textView.setGravity(Gravity.START);
-        textView.setPadding(0, dp(18), 0, dp(8));
+        textView.setPadding(0, dp(24), 0, dp(12));
         return textView;
+    }
+
+    private void configureWindow() {
+        Window window = getWindow();
+        window.setStatusBarColor(color(R.color.page_background));
+        window.setNavigationBarColor(color(R.color.page_background));
+        int systemUiFlags = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            systemUiFlags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+        }
+        window.getDecorView().setSystemUiVisibility(systemUiFlags);
+    }
+
+    private int color(int resourceId) {
+        return getResources().getColor(resourceId, getTheme());
     }
 
     private LinearLayout.LayoutParams matchWrap() {
@@ -613,7 +717,7 @@ public class MainActivity extends Activity {
         CutRow(int startSeconds, int endSeconds) {
             container = new LinearLayout(MainActivity.this);
             container.setGravity(Gravity.CENTER_VERTICAL);
-            container.setPadding(dp(10), dp(8), dp(10), dp(8));
+            container.setPadding(dp(12), dp(10), dp(12), dp(10));
             container.setBackgroundResource(R.drawable.cut_row_background);
 
             LinearLayout.LayoutParams containerParams = matchWrap();
@@ -622,10 +726,16 @@ public class MainActivity extends Activity {
 
             Button removeButton = new Button(MainActivity.this);
             removeButton.setText("-");
-            removeButton.setTextSize(16);
+            removeButton.setTextSize(20);
+            removeButton.setTextColor(color(R.color.text_secondary));
+            removeButton.setMinHeight(0);
+            removeButton.setMinWidth(0);
+            removeButton.setPadding(0, 0, 0, 0);
+            removeButton.setBackgroundResource(R.drawable.icon_button_background);
+            removeButton.setContentDescription(getString(R.string.remove_cut_range));
             removeButton.setOnClickListener(view -> removeCutRow(this));
-            LinearLayout.LayoutParams removeParams = new LinearLayout.LayoutParams(dp(44), dp(44));
-            removeParams.setMargins(0, 0, dp(8), 0);
+            LinearLayout.LayoutParams removeParams = new LinearLayout.LayoutParams(dp(38), dp(38));
+            removeParams.setMargins(0, 0, dp(10), 0);
             container.addView(removeButton, removeParams);
 
             startMinuteInput = buildNumberInput(startSeconds / 60, false);
@@ -668,7 +778,9 @@ public class MainActivity extends Activity {
             input.setSelectAllOnFocus(true);
             input.setGravity(Gravity.CENTER);
             input.setTextSize(14);
-            input.setPadding(dp(4), 0, dp(4), 0);
+            input.setTextColor(color(R.color.text_primary));
+            input.setBackgroundResource(R.drawable.time_input_background);
+            input.setPadding(dp(6), 0, dp(6), 0);
             input.setMinWidth(dp(secondsField ? 44 : 38));
             input.setText(secondsField ? String.format(Locale.US, "%02d", Math.min(value, 59)) : String.valueOf(Math.max(0, value)));
             return input;
@@ -677,7 +789,7 @@ public class MainActivity extends Activity {
         private LinearLayout buildTimeRow(String labelText, EditText minuteInput, EditText secondInput) {
             LinearLayout row = new LinearLayout(MainActivity.this);
             row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setPadding(0, dp(2), 0, dp(2));
+            row.setPadding(0, dp(3), 0, dp(3));
 
             TextView label = compactText(labelText);
             TextView minuteLabel = compactText(getString(R.string.minute_unit));
@@ -694,6 +806,7 @@ public class MainActivity extends Activity {
         private TextView compactText(String text) {
             TextView textView = new TextView(MainActivity.this);
             textView.setText(text);
+            textView.setTextColor(color(R.color.text_secondary));
             textView.setTextSize(14);
             textView.setGravity(Gravity.CENTER_VERTICAL);
             textView.setPadding(dp(4), 0, dp(4), 0);

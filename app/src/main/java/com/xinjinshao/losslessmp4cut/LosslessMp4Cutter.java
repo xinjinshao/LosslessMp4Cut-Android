@@ -135,7 +135,8 @@ final class LosslessMp4Cutter {
                 sorted.add(new Range(start, end));
             }
         }
-        sorted.sort((left, right) -> Double.compare(left.startSeconds, right.startSeconds));
+        java.util.Collections.sort(sorted,
+                (left, right) -> Double.compare(left.startSeconds, right.startSeconds));
 
         List<Range> merged = new LinkedList<>();
         for (Range range : sorted) {
