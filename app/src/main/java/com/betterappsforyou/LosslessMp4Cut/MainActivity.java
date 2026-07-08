@@ -1,4 +1,4 @@
-package com.xinjinshao.losslessmp4cut;
+package com.betterappsforyou.LosslessMp4Cut;
 
 import android.app.Activity;
 import android.app.PendingIntent;
@@ -587,7 +587,7 @@ public class MainActivity extends Activity {
     }
 
     private Uri resolveMediaStoreUri(Uri uri) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT && DocumentsContract.isDocumentUri(this, uri)
+        if (DocumentsContract.isDocumentUri(this, uri)
                 && "com.android.providers.media.documents".equals(uri.getAuthority())) {
             String documentId = DocumentsContract.getDocumentId(uri);
             String[] parts = documentId.split(":");

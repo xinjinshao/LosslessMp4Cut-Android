@@ -1,5 +1,6 @@
 <resources>
     <string name="app_name">Lossless MP4 Cut</string>
+    <string name="developer_name" translatable="false">BetterToolsForYou</string>
     <string name="pick_video">Select Video File</string>
     <string name="no_video_selected">No video selected</string>
     <string name="cut_settings_title">Ranges to remove</string>
@@ -18,14 +19,14 @@
     <string name="select_mp4_first">Please select an MP4 video first</string>
     <string name="need_valid_cut_range">Please enter at least one valid cut range</string>
     <string name="cut_ranges_cover_all">The cut ranges cover the whole video. Nothing would remain.</string>
-    <string name="cutting_losslessly">Cutting losslessly...</string>
+    <string name="cutting_losslessly">Cutting losslessly&#8230;</string>
     <string name="done_with_uri">Done: %1$s</string>
     <string name="cut_done">Cut complete</string>
     <string name="failed_with_message">Failed: %1$s</string>
     <string name="replace_failed_no_pending_file">Replace failed: no pending output file</string>
     <string name="need_system_write_access">System permission is required to write back to the original file</string>
     <string name="replace_failed_with_message">Replace failed: %1$s</string>
-    <string name="writing_original_video">Writing back to original video...</string>
+    <string name="writing_original_video">Writing back to original video&#8230;</string>
     <string name="replace_done">Replace complete</string>
     <string name="cannot_read_selected_video">Cannot read selected video</string>
     <string name="cannot_write_original_video">Cannot write original video</string>

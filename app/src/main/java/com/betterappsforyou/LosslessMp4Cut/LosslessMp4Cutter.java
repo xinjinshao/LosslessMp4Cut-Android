@@ -1,4 +1,4 @@
-package com.xinjinshao.losslessmp4cut;
+package com.betterappsforyou.LosslessMp4Cut;
 
 import android.content.Context;
 

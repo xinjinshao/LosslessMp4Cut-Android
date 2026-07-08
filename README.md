@@ -2,6 +2,9 @@
 
 Lossless MP4 Cut is a small Android app for trimming MP4 videos without re-encoding. It removes one or more selected time ranges from a video and keeps the remaining parts in the original container/codec format.
 
+- Application ID: `com.betterappsforyou.LosslessMp4Cut`
+- Developer: `BetterToolsForYou`
+
 ## Features
 
 - Select an MP4 file from Android storage.
@@ -33,12 +36,15 @@ Replacing the original file depends on the selected provider granting write acce
 
 ## Build
 
+Create a local `keystore.properties` file with the release signing values, then run:
+
 ```powershell
-.\gradlew.bat assembleDebug
+.\gradlew.bat bundleRelease assembleRelease
 ```
 
-The debug APK is generated under:
+Release artifacts are generated under:
 
 ```text
-app/build/outputs/apk/debug/app-debug.apk
+app/build/outputs/apk/release/app-release.apk
+app/build/outputs/bundle/release/app-release.aab
 ```
