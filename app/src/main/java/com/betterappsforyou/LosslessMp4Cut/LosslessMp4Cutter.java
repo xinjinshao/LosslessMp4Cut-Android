@@ -20,12 +20,12 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Properties;
 
-final class LosslessMp4Cutter {
-    static final class Range {
-        final double startSeconds;
-        final double endSeconds;
+public final class LosslessMp4Cutter {
+    public static final class Range {
+        public final double startSeconds;
+        public final double endSeconds;
 
-        Range(double startSeconds, double endSeconds) {
+        public Range(double startSeconds, double endSeconds) {
             this.startSeconds = startSeconds;
             this.endSeconds = endSeconds;
         }
@@ -34,7 +34,7 @@ final class LosslessMp4Cutter {
     private LosslessMp4Cutter() {
     }
 
-    static void cut(Context context, File inputFile, File outputFile, List<Range> keepRanges) throws Exception {
+    public static void cut(Context context, File inputFile, File outputFile, List<Range> keepRanges) throws Exception {
         ensureBoxParserMapping(context);
         Movie sourceMovie = MovieCreator.build(inputFile.getAbsolutePath());
         List<Range> correctedRanges = correctRangesToSyncSamples(sourceMovie, keepRanges);
@@ -126,7 +126,7 @@ final class LosslessMp4Cutter {
         return duration;
     }
 
-    static List<Range> removedToKeptRanges(List<Range> removedRanges, double durationSeconds) {
+    public static List<Range> removedToKeptRanges(List<Range> removedRanges, double durationSeconds) {
         List<Range> sorted = new ArrayList<>();
         for (Range range : removedRanges) {
             double start = clamp(range.startSeconds, 0, durationSeconds);
