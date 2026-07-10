@@ -696,7 +696,7 @@ private fun CompactNumberField(
     onChange: (Int) -> Unit,
 ) {
     OutlinedTextField(
-        value = if (twoDigits) String.format(Locale.US, "%02d", value.coerceIn(0, 59)) else value.toString(),
+        value = formatEditableTimePart(value, twoDigits),
         onValueChange = { text ->
             val parsed = text.filter(Char::isDigit).toIntOrNull() ?: 0
             onChange(if (twoDigits) parsed.coerceIn(0, 59) else parsed)
@@ -709,6 +709,11 @@ private fun CompactNumberField(
         textStyle = MaterialTheme.typography.bodyMedium,
         colors = Mp4CutComponentDefaults.textFieldColors(),
     )
+}
+
+private fun formatEditableTimePart(value: Int, twoDigits: Boolean): String {
+    if (value == 0) return ""
+    return if (twoDigits) String.format(Locale.US, "%02d", value.coerceIn(0, 59)) else value.toString()
 }
 
 @Composable
