@@ -713,7 +713,7 @@ private fun CompactNumberField(
 
 private fun formatEditableTimePart(value: Int, twoDigits: Boolean): String {
     if (value == 0) return ""
-    return if (twoDigits) String.format(Locale.US, "%02d", value.coerceIn(0, 59)) else value.toString()
+    return if (twoDigits) value.coerceIn(0, 59).toString() else value.toString()
 }
 
 @Composable
