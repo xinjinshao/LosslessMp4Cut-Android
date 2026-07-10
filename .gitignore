@@ -1,6 +1,8 @@
 .gradle/
+.kotlin/
 .idea/
 .vscode/
+.codex-remote-attachments/
 build/
 local.properties
 keystore.properties

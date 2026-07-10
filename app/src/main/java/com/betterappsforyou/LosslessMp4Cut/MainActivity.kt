@@ -44,7 +44,6 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -150,7 +149,6 @@ class MainActivity : ComponentActivity() {
                         isSeeking = false
                         player.seekTo(position)
                     },
-                    onJump = { deltaMs -> seekBy(deltaMs) },
                     onAddRange = ::addCutRange,
                     onRemoveRange = ::removeCutRange,
                     onUpdateRange = ::updateCutRange,
@@ -311,13 +309,6 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun seekBy(deltaMs: Long) {
-        val duration = selectedVideo?.durationMs ?: player.duration.takeIf { it > 0 } ?: 0L
-        val target = (player.currentPosition + deltaMs).coerceIn(0L, max(0L, duration))
-        player.seekTo(target)
-        currentPositionMs = target
-    }
-
     private fun maxDurationSeconds(durationMs: Long): Int =
         max(0.0, ceil(durationMs / 1000.0)).toInt()
 
@@ -393,11 +384,6 @@ private object Mp4CutComponentDefaults {
     )
 
     @Composable
-    fun textButtonColors() = ButtonDefaults.textButtonColors(
-        contentColor = Mp4CutColors.Primary,
-    )
-
-    @Composable
     fun textFieldColors() = OutlinedTextFieldDefaults.colors(
         focusedBorderColor = Mp4CutColors.Primary,
         unfocusedBorderColor = Mp4CutColors.OutlineStrong,
@@ -424,7 +410,6 @@ private fun LosslessMp4CutApp(
     onSeekStart: () -> Unit,
     onSeek: (Long) -> Unit,
     onSeekFinished: (Long) -> Unit,
-    onJump: (Long) -> Unit,
     onAddRange: () -> Unit,
     onRemoveRange: (Long) -> Unit,
     onUpdateRange: (Long, Int, Int) -> Unit,
@@ -458,7 +443,6 @@ private fun LosslessMp4CutApp(
                 onSeekStart = onSeekStart,
                 onSeek = onSeek,
                 onSeekFinished = onSeekFinished,
-                onJump = onJump,
             )
             CutRangesSection(
                 ranges = cutRanges,
@@ -553,7 +537,6 @@ private fun PlaybackControls(
     onSeekStart: () -> Unit,
     onSeek: (Long) -> Unit,
     onSeekFinished: (Long) -> Unit,
-    onJump: (Long) -> Unit,
 ) {
     val safeDuration = max(0L, durationMs)
     var sliderPosition by remember { mutableLongStateOf(positionMs.coerceIn(0L, safeDuration)) }
@@ -576,29 +559,6 @@ private fun PlaybackControls(
         Text(formatTime(sliderPosition), color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.weight(1f))
         Text(formatTime(safeDuration), color = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
-    Spacer(Modifier.height(8.dp))
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-        TextButton(
-            onClick = { onJump(-5_000) },
-            modifier = Modifier.weight(1f),
-            colors = Mp4CutComponentDefaults.textButtonColors(),
-        ) { Text("-5s") }
-        TextButton(
-            onClick = { onJump(-1_000) },
-            modifier = Modifier.weight(1f),
-            colors = Mp4CutComponentDefaults.textButtonColors(),
-        ) { Text("-1s") }
-        TextButton(
-            onClick = { onJump(1_000) },
-            modifier = Modifier.weight(1f),
-            colors = Mp4CutComponentDefaults.textButtonColors(),
-        ) { Text("+1s") }
-        TextButton(
-            onClick = { onJump(15_000) },
-            modifier = Modifier.weight(1f),
-            colors = Mp4CutComponentDefaults.textButtonColors(),
-        ) { Text("+15s") }
     }
 }
 
