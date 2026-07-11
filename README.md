@@ -1,6 +1,6 @@
 # Lossless MP4 Cut for Android
 
-Lossless MP4 Cut, shown as `无损MP4剪切` in Chinese, is a small Android app for trimming MP4 videos without re-encoding. It removes one or more selected time ranges from a video and keeps the remaining parts in the original container/codec format.
+Lossless MP4 Cut is a small Android app for trimming MP4 videos without re-encoding. It removes one or more selected time ranges from a video and keeps the remaining parts in the original container/codec format.
 
 - Application ID: `com.betterappsforyou.LosslessMp4Cut`
 - Developer: `BetterToolsForYou`
@@ -9,27 +9,16 @@ Lossless MP4 Cut, shown as `无损MP4剪切` in Chinese, is a small Android app 
 
 - Select an MP4 file from Android storage.
 - Preview the selected video in-app.
-- Scrub the video progress bar and see the current timestamp and duration.
+- Scrub the video progress bar and see the current timestamp.
 - Add multiple cut ranges. Each range describes the part to remove.
-- Enter cut points with minute and second fields. Empty fields are treated as `0`, making repeated edits easier.
+- Enter cut points with minute and second fields, which is easier for long videos than a single slider.
 - Save the result as a new file under `Movies/LosslessMp4Cut`.
 - Optionally replace the original video when Android grants write access.
 - Preserve the source stream properties, including resolution, frame rate, codec, and track parameters.
 - Follow the system language with English and Chinese UI resources.
+- Use 1-second rewind/forward controls in the video preview.
 
 Example: if `DCIM/1.mp4` is 40 seconds long and you add cut ranges `0-10` and `30-40`, the exported video keeps only `10-30`.
-
-## App Guide
-
-The `AppGuide` directory contains store-listing and README guide artwork based on the current app UI.
-
-| Select Video | Set Cut Ranges |
-| --- | --- |
-| ![Select an MP4 video](AppGuide/01-select-video.png) | ![Set ranges to remove](AppGuide/02-set-cut-ranges.png) |
-
-| Preview and Cut | Replace Original |
-| --- | --- |
-| ![Preview and start lossless cutting](AppGuide/03-preview-and-cut.png) | ![Replace the original video](AppGuide/04-replace-original.png) |
 
 ## How It Works
 
