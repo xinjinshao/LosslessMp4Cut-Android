@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8F7FC"/>
+      <stop offset="1" stop-color="#F0E8FF"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="20" flood-color="#4F378B" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#bg)"/>
+  <text x="88" y="178" font-family="Arial, sans-serif" font-size="64" font-weight="700" fill="#201D2B">预览并开始剪切</text>
+  <text x="88" y="250" font-family="Arial, sans-serif" font-size="34" fill="#605C70">使用播放器预览画面和进度，确认区间后开始无损处理。</text>
+
+  <g filter="url(#shadow)">
+    <rect x="108" y="350" width="864" height="1160" rx="70" fill="#FFFFFF"/>
+  </g>
+  <rect x="148" y="420" width="784" height="1020" rx="48" fill="#F8F7FC"/>
+
+  <rect x="190" y="500" width="700" height="420" rx="44" fill="#0E1016"/>
+  <circle cx="540" cy="710" r="82" fill="#FFFFFF" opacity="0.14"/>
+  <path d="M516 662 L516 758 L604 710 Z" fill="#FFFFFF" opacity="0.92"/>
+
+  <rect x="226" y="992" width="628" height="34" rx="17" fill="#DAD4E2"/>
+  <rect x="226" y="992" width="248" height="34" rx="17" fill="#6750A4"/>
+  <circle cx="474" cy="1009" r="20" fill="#6750A4"/>
+  <text x="210" y="1108" font-family="Arial, sans-serif" font-size="38" fill="#605C70">00:22</text>
+  <text x="754" y="1108" font-family="Arial, sans-serif" font-size="38" fill="#605C70">02:40</text>
+
+  <rect x="190" y="1215" width="700" height="96" rx="34" fill="#6750A4"/>
+  <text x="430" y="1277" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF">开始剪切</text>
+
+  <text x="190" y="1390" font-family="Arial, sans-serif" font-size="34" fill="#605C70">mp4parser 直接处理 MP4 容器和样本，避免重新编码。</text>
+
+  <rect x="88" y="1638" width="904" height="118" rx="40" fill="#FFFFFF" filter="url(#shadow)"/>
+  <text x="170" y="1712" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#201D2B">保持分辨率、帧率、编码格式</text>
+</svg>
